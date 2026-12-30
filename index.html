@@ -13,7 +13,7 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #111;
+    background: #000;
     color: #fff;
     margin: 0;
     padding: 15px;
@@ -33,7 +33,7 @@ header {
 }
 
 header p {
-    color: #d6b66c;
+    color: #e31b23;
     letter-spacing: 2px;
     font-weight: bold;
 }
@@ -41,14 +41,14 @@ header p {
 .container {
     max-width: 700px;
     margin: 15px auto;
-    background: #202020;
+    background: #151515;
     padding: 25px;
     border-radius: 12px;
-    border: 1px solid #b99a56;
+    border: 1px solid #e31b23;
 }
 
 h1, h2 {
-    color: #d6b66c;
+    color: #e31b23;
     text-align: center;
 }
 
@@ -59,12 +59,12 @@ h2 {
 
 .intro {
     text-align: center;
-    color: #ccc;
+    color: #fff;
     line-height: 1.6;
 }
 
 .section {
-    border-top: 1px solid #806b42;
+    border-top: 1px solid #e31b23;
     padding: 20px 0;
 }
 
@@ -87,17 +87,22 @@ input, select, textarea {
     font-size: 16px;
 }
 
+select:disabled {
+    background: #ccc;
+    color: #555;
+}
+
 textarea {
     resize: vertical;
 }
 
 small, .description {
-    color: #bbb;
+    color: #ccc;
     line-height: 1.5;
 }
 
 .extra {
-    background: #292929;
+    background: #202020;
     border: 1px solid #555;
     border-radius: 8px;
     padding: 13px;
@@ -117,15 +122,16 @@ small, .description {
     height: 19px;
     margin: 2px 0 0;
     flex-shrink: 0;
+    accent-color: #e31b23;
 }
 
 .extra strong {
-    color: #d6b66c;
+    color: #e31b23;
 }
 
 .price-panel {
-    background: #151515;
-    border: 1px solid #b99a56;
+    background: #080808;
+    border: 1px solid #e31b23;
     border-radius: 9px;
     padding: 18px;
     margin: 20px 0;
@@ -137,7 +143,7 @@ small, .description {
 }
 
 .price {
-    color: #d6b66c;
+    color: #e31b23;
     font-size: 30px;
     font-weight: bold;
 }
@@ -146,8 +152,8 @@ button {
     width: 100%;
     padding: 16px;
     margin-top: 20px;
-    background: #c5a45e;
-    color: #111;
+    background: #e31b23;
+    color: #fff;
     border: none;
     border-radius: 7px;
     font-size: 17px;
@@ -156,12 +162,12 @@ button {
 }
 
 button:hover {
-    background: #e0c47e;
+    background: #b51219;
 }
 
 .notice {
     text-align: center;
-    color: #ccc;
+    color: #fff;
     line-height: 1.6;
     font-size: 14px;
 }
@@ -169,7 +175,7 @@ button:hover {
 footer {
     text-align: center;
     padding: 25px 10px;
-    color: #d6b66c;
+    color: #e31b23;
 }
 
 footer p {
@@ -207,7 +213,7 @@ footer p {
 
 <p class="intro">
 Professional Mobile Valeting & Vehicle Detailing<br>
-Choose your service, vehicle size and any additional options.
+Choose your service, enter your vehicle details and select any additional options.
 </p>
 
 <form id="bookingForm">
@@ -215,18 +221,16 @@ Choose your service, vehicle size and any additional options.
 <div class="section">
 <h2>01 — Choose Your Package</h2>
 
-<label for="size">Vehicle size</label>
-<select id="size" name="Vehicle size" required>
-    <option value="">Choose vehicle size</option>
-    <option value="small">Small</option>
-    <option value="medium">Medium</option>
-    <option value="large">Large</option>
-    <option value="xlarge">X-Large</option>
+<label for="package">Select your service</label>
+<select id="package" name="Package" required>
+    <option value="">Choose a package</option>
+    <option value="mini">Mini Valet</option>
+    <option value="interior">Interior Valet</option>
+    <option value="exterior">Exterior Valet</option>
+    <option value="full">Full Valet</option>
+    <option value="ceramic">Ceramic Paint Protection</option>
+    <option value="engine">Engine Bay Detail</option>
 </select>
-
-<p class="description" id="vehicleSizeHint">
-Enter your vehicle make and model to suggest a size automatically.
-</p>
 
 <p class="description" id="packageDescription">
 Please select a package to see its details.
@@ -242,7 +246,7 @@ Please select a package to see its details.
 
 <label for="model">Vehicle model</label>
 <input id="model" name="Vehicle model"
-       placeholder="e.g. Focus" required>
+       placeholder="e.g. Fiesta" required>
 
 <label for="size">Vehicle size</label>
 <select id="size" name="Vehicle size" required>
@@ -250,8 +254,13 @@ Please select a package to see its details.
     <option value="small">Small</option>
     <option value="medium">Medium</option>
     <option value="large">Large</option>
-    <option value="xlarge">X-Large / 7-seater</option>
+    <option value="xlarge">X-Large</option>
 </select>
+
+<p class="description" id="vehicleSizeHint">
+Enter your vehicle make and model to receive a size suggestion.
+You can change the suggested size if necessary.
+</p>
 
 <label for="condition">Vehicle condition</label>
 <select id="condition" name="Vehicle condition" required>
@@ -265,6 +274,7 @@ Please select a package to see its details.
 
 <div class="section">
 <h2>03 — Additional Services</h2>
+
 <p class="description">
 Select any additional services you would like.
 Prices are starting prices and may depend on the vehicle.
@@ -273,7 +283,7 @@ Prices are starting prices and may depend on the vehicle.
 <div class="extra">
 <label>
 <input type="checkbox" name="Extra"
-       value="Paint Protection - from £35" data-price="35">
+value="Paint Protection - from £35" data-price="35">
 <span>
 <strong>Paint Protection – from £35</strong><br>
 Spray sealant, wax, or longer-lasting protection for improved paintwork slickness, gloss and water behaviour.
@@ -284,7 +294,7 @@ Spray sealant, wax, or longer-lasting protection for improved paintwork slicknes
 <div class="extra">
 <label>
 <input type="checkbox" name="Extra"
-       value="Pet Hair Removal - from £20" data-price="20">
+value="Pet Hair Removal - from £20" data-price="20">
 <span>
 <strong>Pet Hair Removal – from £20</strong><br>
 Extra time for embedded hair in carpets, boots and seat fabric.
@@ -295,7 +305,7 @@ Extra time for embedded hair in carpets, boots and seat fabric.
 <div class="extra">
 <label>
 <input type="checkbox" name="Extra"
-       value="Heavy Soil Surcharge - from £140" data-price="140">
+value="Heavy Soil Surcharge - from £140" data-price="140">
 <span>
 <strong>Heavy Soil Surcharge – from £140</strong><br>
 For mud, sand, mould risk, spill clean-up or long-neglected interiors.
@@ -306,7 +316,7 @@ For mud, sand, mould risk, spill clean-up or long-neglected interiors.
 <div class="extra">
 <label>
 <input type="checkbox" name="Extra"
-       value="Sale Preparation - from £140" data-price="140">
+value="Sale Preparation - from £140" data-price="140">
 <span>
 <strong>Sale Preparation – from £140</strong><br>
 A balanced package for vehicle photographs, viewings and first impressions.
@@ -328,7 +338,7 @@ Choose a package and vehicle size to see your price.
 
 <label for="date">Preferred date</label>
 <input type="date" id="date"
-       name="Preferred date" required>
+name="Preferred date" required>
 
 <label for="time">Preferred time</label>
 <select id="time" name="Preferred time" required>
@@ -355,8 +365,8 @@ Choose a package and vehicle size to see your price.
 
 <label for="additional">Additional information</label>
 <textarea id="additional" name="Additional information"
-          rows="4"
-          placeholder="Anything else I should know about your vehicle?"></textarea>
+rows="4"
+placeholder="Anything else I should know about your vehicle?"></textarea>
 </div>
 
 <div class="section">
@@ -390,24 +400,12 @@ Additional charges may apply depending on vehicle condition and work required.
 
 <script>
 const prices = {
-    mini: {
-        small: 50, medium: 60, large: 70, xlarge: 80
-    },
-    interior: {
-        small: 80, medium: 90, large: 100, xlarge: 110
-    },
-    exterior: {
-        small: 90, medium: 100, large: 110, xlarge: 120
-    },
-    full: {
-        small: 110, medium: 120, large: 130, xlarge: 140
-    },
-    ceramic: {
-        small: 250, medium: 300, large: 350, xlarge: 420
-    },
-    engine: {
-        fixed: 50
-    }
+    mini: { small: 50, medium: 60, large: 70, xlarge: 80 },
+    interior: { small: 80, medium: 90, large: 100, xlarge: 110 },
+    exterior: { small: 90, medium: 100, large: 110, xlarge: 120 },
+    full: { small: 110, medium: 120, large: 130, xlarge: 140 },
+    ceramic: { small: 250, medium: 300, large: 350, xlarge: 420 },
+    engine: { fixed: 50 }
 };
 
 const descriptions = {
@@ -425,13 +423,85 @@ const estimatedPrice = document.getElementById("estimatedPrice");
 const priceMessage = document.getElementById("priceMessage");
 const packageDescription = document.getElementById("packageDescription");
 const extras = document.querySelectorAll('input[name="Extra"]');
+const makeInput = document.getElementById("make");
+const modelInput = document.getElementById("model");
+const vehicleSizeHint = document.getElementById("vehicleSizeHint");
+
+// Starter catalogue of common vehicle models.
+const vehicleSizes = {
+    small: [
+        "aygo", "108", "c1", "up", "citigo", "mii",
+        "fiat 500", "panda", "ka", "picanto",
+        "i10", "twingo", "smart fortwo"
+    ],
+    medium: [
+        "fiesta", "corsa", "clio", "208", "yaris",
+        "polo", "ibiza", "fabia", "focus", "golf",
+        "astra", "308", "civic", "corolla", "ceed",
+        "i30", "megane", "auris", "qashqai"
+    ],
+    large: [
+        "mondeo", "insignia", "passat", "superb",
+        "octavia", "508", "mazda 6", "tiguan",
+        "kuga", "sportage", "tucson", "rav4",
+        "cr-v", "x3", "x5", "discovery sport",
+        "range rover evoque", "3 series", "5 series",
+        "a4", "a6", "e class", "s class"
+    ],
+    xlarge: [
+        "transit", "transit custom", "sprinter",
+        "crafter", "ducato", "boxer", "relay",
+        "berlingo", "partner", "kangoo", "combo",
+        "caddy", "touran", "sharan", "galaxy",
+        "s-max", "alhambra", "zafira", "5008",
+        "santa fe", "sorento", "discovery",
+        "range rover", "multivan", "caravelle"
+    ]
+};
+
+function normaliseModel(value) {
+    return value.toLowerCase().trim().replace(/\s+/g, " ");
+}
+
+function suggestVehicleSize() {
+    const model = normaliseModel(modelInput.value);
+
+    if (!model) {
+        vehicleSizeHint.textContent =
+            "Enter your vehicle make and model to receive a size suggestion. You can change the suggested size if necessary.";
+        return;
+    }
+
+    let matchedSize = "";
+
+    for (const [size, models] of Object.entries(vehicleSizes)) {
+        if (models.includes(model)) {
+            matchedSize = size;
+            break;
+        }
+    }
+
+    if (matchedSize) {
+        sizeSelect.value = matchedSize;
+        vehicleSizeHint.textContent =
+            "Suggested size: " + matchedSize.toUpperCase() +
+            ". Please check and change if necessary.";
+    } else {
+        sizeSelect.value = "";
+        vehicleSizeHint.textContent =
+            "This model is not in the starter catalogue. Please choose the correct vehicle size manually.";
+    }
+
+    updatePrice();
+}
 
 function updatePrice() {
     const selectedPackage = packageSelect.value;
     const selectedSize = sizeSelect.value;
 
     packageDescription.textContent =
-        descriptions[selectedPackage] || "Please select a package to see its details.";
+        descriptions[selectedPackage] ||
+        "Please select a package to see its details.";
 
     let basePrice = null;
 
@@ -440,11 +510,14 @@ function updatePrice() {
         sizeSelect.required = false;
         sizeSelect.value = "";
         sizeSelect.disabled = true;
+        vehicleSizeHint.textContent =
+            "Vehicle size is not required for Engine Bay Detail.";
     } else {
         sizeSelect.disabled = false;
         sizeSelect.required = true;
 
         if (selectedPackage && selectedSize &&
+            prices[selectedPackage] &&
             prices[selectedPackage][selectedSize] !== undefined) {
             basePrice = prices[selectedPackage][selectedSize];
         }
@@ -473,6 +546,9 @@ function updatePrice() {
         (extrasTotal ? " + selected extras from £" + extrasTotal : "") +
         ". Final price subject to vehicle condition and confirmation.";
 }
+
+makeInput.addEventListener("input", suggestVehicleSize);
+modelInput.addEventListener("input", suggestVehicleSize);
 
 packageSelect.addEventListener("change", updatePrice);
 sizeSelect.addEventListener("change", updatePrice);
@@ -514,4 +590,3 @@ updatePrice();
 
 </body>
 </html>
-
