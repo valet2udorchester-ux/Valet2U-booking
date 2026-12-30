@@ -215,16 +215,18 @@ Choose your service, vehicle size and any additional options.
 <div class="section">
 <h2>01 — Choose Your Package</h2>
 
-<label for="package">Select your service</label>
-<select id="package" name="Package" required>
-    <option value="">Choose a package</option>
-    <option value="mini">Mini Valet</option>
-    <option value="interior">Interior Valet</option>
-    <option value="exterior">Exterior Valet</option>
-    <option value="full">Full Valet</option>
-    <option value="ceramic">Ceramic Paint Protection</option>
-    <option value="engine">Engine Bay Detail</option>
+<label for="size">Vehicle size</label>
+<select id="size" name="Vehicle size" required>
+    <option value="">Choose vehicle size</option>
+    <option value="small">Small</option>
+    <option value="medium">Medium</option>
+    <option value="large">Large</option>
+    <option value="xlarge">X-Large</option>
 </select>
+
+<p class="description" id="vehicleSizeHint">
+Enter your vehicle make and model to suggest a size automatically.
+</p>
 
 <p class="description" id="packageDescription">
 Please select a package to see its details.
