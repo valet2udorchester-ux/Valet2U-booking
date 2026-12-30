@@ -5,19 +5,42 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Book Your Valet | Valet2U Dorchester</title>
+
 <style>
-<style>
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
-    background: #111111;
-    color: #ffffff;
+    background: #111;
+    color: #fff;
     margin: 0;
-    padding: 20px;
+    padding: 15px;
+}
+
+header {
+    text-align: center;
+    padding: 20px 10px;
+}
+
+.logo {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    margin: 0 auto 12px;
+}
+
+header p {
+    color: #d6b66c;
+    letter-spacing: 2px;
+    font-weight: bold;
 }
 
 .container {
-    max-width: 650px;
-    margin: 30px auto;
+    max-width: 700px;
+    margin: 15px auto;
     background: #202020;
     padding: 25px;
     border-radius: 12px;
@@ -29,36 +52,104 @@ h1, h2 {
     text-align: center;
 }
 
-p {
+h2 {
+    font-size: 21px;
+    margin-top: 10px;
+}
+
+.intro {
     text-align: center;
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.section {
+    border-top: 1px solid #806b42;
+    padding: 20px 0;
 }
 
 label {
     display: block;
     margin-top: 15px;
-    color: #ffffff;
+    margin-bottom: 6px;
+    color: #fff;
+    font-weight: bold;
 }
 
 input, select, textarea {
+    display: block;
     width: 100%;
-    padding: 12px;
-    margin-top: 6px;
+    padding: 13px;
     border-radius: 6px;
-    border: 1px solid #777777;
-    box-sizing: border-box;
-    background: #ffffff;
-    color: #111111;
+    border: 1px solid #777;
+    background: #fff;
+    color: #111;
     font-size: 16px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+small, .description {
+    color: #bbb;
+    line-height: 1.5;
+}
+
+.extra {
+    background: #292929;
+    border: 1px solid #555;
+    border-radius: 8px;
+    padding: 13px;
+    margin-top: 12px;
+}
+
+.extra label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.extra input {
+    width: 19px;
+    height: 19px;
+    margin: 2px 0 0;
+    flex-shrink: 0;
+}
+
+.extra strong {
+    color: #d6b66c;
+}
+
+.price-panel {
+    background: #151515;
+    border: 1px solid #b99a56;
+    border-radius: 9px;
+    padding: 18px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.price-panel h2 {
+    margin: 0 0 10px;
+}
+
+.price {
+    color: #d6b66c;
+    font-size: 30px;
+    font-weight: bold;
 }
 
 button {
     width: 100%;
-    padding: 15px;
-    margin-top: 22px;
+    padding: 16px;
+    margin-top: 20px;
     background: #c5a45e;
-    color: #111111;
+    color: #111;
     border: none;
-    border-radius: 6px;
+    border-radius: 7px;
     font-size: 17px;
     font-weight: bold;
     cursor: pointer;
@@ -68,98 +159,357 @@ button:hover {
     background: #e0c47e;
 }
 
-.logo {
-    display: block;
-    width: 100%;
-    max-width: 300px;
-    height: auto;
-    margin: 0 auto;
+.notice {
+    text-align: center;
+    color: #ccc;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px 10px;
+    color: #d6b66c;
+}
+
+footer p {
+    color: #fff;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 8px;
+    }
+
+    .container {
+        padding: 17px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
 }
 </style>
 </head>
+
 <body>
+
 <header>
-<img src="logo%20(4).jpeg" alt="Valet2U Dorchester"
-     style="display:block;width:100%;max-width:300px;height:auto;margin:0 auto;">
-<p>CLEAN · PROTECT · IMPRESS</p>
+    <img src="logo%20(4).jpeg"
+         alt="Valet2U Dorchester"
+         class="logo">
+    <p>CLEAN · PROTECT · IMPRESS</p>
 </header>
-<main>
-<section>
-<h2>Request Your Valet</h2>
-<p>Professional Mobile Valeting & Vehicle Detailing</p>
-<p>Choose your package and request your preferred appointment.</p>
-</section>
-<form action="mailto:valet2udorchester@gmail.com" method="post" enctype="text/plain">
-<section>
-<h2>1. Choose Your Package</h2>
-<label>Valet package</label>
-<select name="Package" required>
-<option value="">Select a package</option>
-<option>Mini Valet - From £50</option>
-<option>Interior Valet - From £80</option>
-<option>Exterior Valet - From £90</option>
-<option>Full Valet - From £100</option>
-<option>Engine Bay Detail - £50</option>
+
+<main class="container">
+
+<h1>BOOK YOUR VALET</h1>
+
+<p class="intro">
+Professional Mobile Valeting & Vehicle Detailing<br>
+Choose your service, vehicle size and any additional options.
+</p>
+
+<form id="bookingForm">
+
+<div class="section">
+<h2>01 — Choose Your Package</h2>
+
+<label for="package">Select your service</label>
+<select id="package" name="Package" required>
+    <option value="">Choose a package</option>
+    <option value="mini">Mini Valet</option>
+    <option value="interior">Interior Valet</option>
+    <option value="exterior">Exterior Valet</option>
+    <option value="full">Full Valet</option>
+    <option value="ceramic">Ceramic Paint Protection</option>
+    <option value="engine">Engine Bay Detail</option>
 </select>
-</section>
-<section>
-<h2>2. Your Vehicle</h2>
-<label>Vehicle make</label>
-<input name="Vehicle make" required placeholder="e.g. Ford">
-<label>Vehicle model</label>
-<input name="Vehicle model" required placeholder="e.g. Focus">
-<label>Vehicle size</label>
-<select name="Vehicle size" required>
-<option value="">Choose size</option>
-<option>Small</option>
-<option>Medium</option>
-<option>Large</option>
-<option>Extra large / 7-seater</option>
+
+<p class="description" id="packageDescription">
+Please select a package to see its details.
+</p>
+</div>
+
+<div class="section">
+<h2>02 — Your Vehicle</h2>
+
+<label for="make">Vehicle make</label>
+<input id="make" name="Vehicle make"
+       placeholder="e.g. Ford" required>
+
+<label for="model">Vehicle model</label>
+<input id="model" name="Vehicle model"
+       placeholder="e.g. Focus" required>
+
+<label for="size">Vehicle size</label>
+<select id="size" name="Vehicle size" required>
+    <option value="">Choose vehicle size</option>
+    <option value="small">Small</option>
+    <option value="medium">Medium</option>
+    <option value="large">Large</option>
+    <option value="xlarge">X-Large / 7-seater</option>
 </select>
-<label>Vehicle condition</label>
-<select name="Condition" required>
-<option>Lightly soiled</option>
-<option selected>Normal everyday use</option>
-<option>Heavily soiled</option>
-<option>Requires deep cleaning</option>
+
+<label for="condition">Vehicle condition</label>
+<select id="condition" name="Vehicle condition" required>
+    <option value="">Choose condition</option>
+    <option>Lightly soiled</option>
+    <option>Normal everyday use</option>
+    <option>Heavily soiled</option>
+    <option>Requires deep cleaning</option>
 </select>
-</section>
-<section>
-<h2>3. Preferred Appointment</h2>
-<label>Preferred date</label>
-<input type="date" name="Preferred date" required>
-<label>Preferred time</label>
-<select name="Preferred time" required>
-<option>Morning</option>
-<option>Afternoon</option>
+</div>
+
+<div class="section">
+<h2>03 — Additional Services</h2>
+<p class="description">
+Select any additional services you would like.
+Prices are starting prices and may depend on the vehicle.
+</p>
+
+<div class="extra">
+<label>
+<input type="checkbox" name="Extra"
+       value="Paint Protection - from £35" data-price="35">
+<span>
+<strong>Paint Protection – from £35</strong><br>
+Spray sealant, wax, or longer-lasting protection for improved paintwork slickness, gloss and water behaviour.
+</span>
+</label>
+</div>
+
+<div class="extra">
+<label>
+<input type="checkbox" name="Extra"
+       value="Pet Hair Removal - from £20" data-price="20">
+<span>
+<strong>Pet Hair Removal – from £20</strong><br>
+Extra time for embedded hair in carpets, boots and seat fabric.
+</span>
+</label>
+</div>
+
+<div class="extra">
+<label>
+<input type="checkbox" name="Extra"
+       value="Heavy Soil Surcharge - from £140" data-price="140">
+<span>
+<strong>Heavy Soil Surcharge – from £140</strong><br>
+For mud, sand, mould risk, spill clean-up or long-neglected interiors.
+</span>
+</label>
+</div>
+
+<div class="extra">
+<label>
+<input type="checkbox" name="Extra"
+       value="Sale Preparation - from £140" data-price="140">
+<span>
+<strong>Sale Preparation – from £140</strong><br>
+A balanced package for vehicle photographs, viewings and first impressions.
+</span>
+</label>
+</div>
+</div>
+
+<div class="price-panel">
+<h2>YOUR ESTIMATED PRICE</h2>
+<div class="price" id="estimatedPrice">£0</div>
+<p class="description" id="priceMessage">
+Choose a package and vehicle size to see your price.
+</p>
+</div>
+
+<div class="section">
+<h2>04 — Preferred Appointment</h2>
+
+<label for="date">Preferred date</label>
+<input type="date" id="date"
+       name="Preferred date" required>
+
+<label for="time">Preferred time</label>
+<select id="time" name="Preferred time" required>
+    <option value="">Choose a time</option>
+    <option>Morning</option>
+    <option>Afternoon</option>
 </select>
-</section>
-<section>
-<h2>4. Your Contact Details</h2>
-<label>Full name</label>
-<input name="Customer name" required>
-<label>Mobile number</label>
-<input type="tel" name="Mobile" required>
-<label>Email address</label>
-<input type="email" name="Email" required>
-<label>Service postcode</label>
-<input name="Postcode" required>
-<label>Additional information</label>
-<textarea name="Additional information" rows="4"></textarea>
-</section>
-<section>
-<h2>5. Important Information</h2>
-<p class="small">All appointments are booking requests and are subject to confirmation. I will contact you to confirm availability and arrangements.</p>
-<p class="small">A suitable power point is required for the service.</p>
-</section>
-<button type="submit">Submit Booking Request</button>
-<p class="small">Submitting a request does not guarantee an appointment.</p>
+</div>
+
+<div class="section">
+<h2>05 — Your Contact Details</h2>
+
+<label for="customer">Full name</label>
+<input id="customer" name="Customer name" required>
+
+<label for="mobile">Mobile number</label>
+<input type="tel" id="mobile" name="Mobile number" required>
+
+<label for="email">Email address</label>
+<input type="email" id="email" name="Email address" required>
+
+<label for="postcode">Service postcode</label>
+<input id="postcode" name="Service postcode" required>
+
+<label for="additional">Additional information</label>
+<textarea id="additional" name="Additional information"
+          rows="4"
+          placeholder="Anything else I should know about your vehicle?"></textarea>
+</div>
+
+<div class="section">
+<h2>06 — Important Information</h2>
+
+<p class="notice">
+All appointments are booking requests and are subject to confirmation.
+I will contact you to confirm availability and arrangements.
+</p>
+
+<p class="notice">
+A suitable power point is required for the service.
+</p>
+
+<p class="notice">
+Submitting a request does not guarantee an appointment.
+Additional charges may apply depending on vehicle condition and work required.
+</p>
+</div>
+
+<button type="submit">SUBMIT BOOKING REQUEST</button>
+
 </form>
 </main>
+
 <footer>
 <strong>VALET2U DORCHESTER</strong>
 <p>CLEAN · PROTECT · IMPRESS</p>
 <p>07803 708744</p>
 </footer>
+
+<script>
+const prices = {
+    mini: {
+        small: 50, medium: 60, large: 70, xlarge: 80
+    },
+    interior: {
+        small: 80, medium: 90, large: 100, xlarge: 110
+    },
+    exterior: {
+        small: 90, medium: 100, large: 110, xlarge: 120
+    },
+    full: {
+        small: 110, medium: 120, large: 130, xlarge: 140
+    },
+    ceramic: {
+        small: 250, medium: 300, large: 350, xlarge: 420
+    },
+    engine: {
+        fixed: 50
+    }
+};
+
+const descriptions = {
+    mini: "A combined interior and exterior maintenance clean.",
+    interior: "An interior-focused valet to clean and refresh your vehicle.",
+    exterior: "An exterior-focused valet to clean and protect your vehicle.",
+    full: "A comprehensive interior and exterior valet.",
+    ceramic: "Ceramic coating applied to your vehicle's paintwork. Vehicle preparation and suitability will be discussed before confirmation.",
+    engine: "Engine Bay Detail – £50."
+};
+
+const packageSelect = document.getElementById("package");
+const sizeSelect = document.getElementById("size");
+const estimatedPrice = document.getElementById("estimatedPrice");
+const priceMessage = document.getElementById("priceMessage");
+const packageDescription = document.getElementById("packageDescription");
+const extras = document.querySelectorAll('input[name="Extra"]');
+
+function updatePrice() {
+    const selectedPackage = packageSelect.value;
+    const selectedSize = sizeSelect.value;
+
+    packageDescription.textContent =
+        descriptions[selectedPackage] || "Please select a package to see its details.";
+
+    let basePrice = null;
+
+    if (selectedPackage === "engine") {
+        basePrice = 50;
+        sizeSelect.required = false;
+        sizeSelect.value = "";
+        sizeSelect.disabled = true;
+    } else {
+        sizeSelect.disabled = false;
+        sizeSelect.required = true;
+
+        if (selectedPackage && selectedSize &&
+            prices[selectedPackage][selectedSize] !== undefined) {
+            basePrice = prices[selectedPackage][selectedSize];
+        }
+    }
+
+    if (basePrice === null) {
+        estimatedPrice.textContent = "£0";
+        priceMessage.textContent =
+            "Choose a package and vehicle size to see your price.";
+        return;
+    }
+
+    let extrasTotal = 0;
+
+    extras.forEach(extra => {
+        if (extra.checked) {
+            extrasTotal += Number(extra.dataset.price);
+        }
+    });
+
+    const total = basePrice + extrasTotal;
+
+    estimatedPrice.textContent = "£" + total;
+    priceMessage.textContent =
+        "Starting price £" + basePrice +
+        (extrasTotal ? " + selected extras from £" + extrasTotal : "") +
+        ". Final price subject to vehicle condition and confirmation.";
+}
+
+packageSelect.addEventListener("change", updatePrice);
+sizeSelect.addEventListener("change", updatePrice);
+extras.forEach(extra => extra.addEventListener("change", updatePrice));
+
+document.getElementById("bookingForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!this.reportValidity()) return;
+
+    const formData = new FormData(this);
+    let message = "NEW VALET2U BOOKING REQUEST\n\n";
+
+    for (const [key, value] of formData.entries()) {
+        message += key + ": " + value + "\n";
+    }
+
+    message += "\nEstimated price: " +
+        estimatedPrice.textContent +
+        "\n\nThis is a booking request and is subject to confirmation.";
+
+    const subject = encodeURIComponent("New Valet2U Booking Request");
+    const body = encodeURIComponent(message);
+
+    window.location.href =
+        "mailto:valet2udorchester@gmail.com?subject=" +
+        subject + "&body=" + body;
+});
+
+const today = new Date();
+const localDate = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+document.getElementById("date").min = localDate;
+
+updatePrice();
+</script>
+
 </body>
 </html>
+
